@@ -27,7 +27,7 @@ const EditPost = () => {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (post) {
-            await axiosApi.put(`/posts/${id}`, post);
+            await axiosApi.put(`/posts/${id}.json`, post);
             navigate(`/posts/${id}`);
         }
     };

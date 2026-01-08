@@ -22,6 +22,11 @@ const PostDetails = () => {
 
     if (!post) return <Typography variant="h6">Loading...</Typography>
 
+    const handleDelete = async () => {
+        await axiosApi.delete(`/posts/${id}.json`);
+        navigate('/');
+    }
+
     const handleEdit = () => {
         navigate(`/posts/${id}/edit`);
     };
@@ -32,6 +37,7 @@ const PostDetails = () => {
             <Typography variant="body1" sx={{ marginTop: 2 }}>{post.content}</Typography>
             <Button variant="contained" sx={{ marginTop: 3 }} href="/">Back to Posts</Button>
             <Button variant="contained" sx={{ marginTop: 3, marginLeft: 2 }} onClick={handleEdit}>Edit</Button>
+            <Button variant="contained" sx={{ marginTop: 3, marginLeft: 2 }} onClick={handleDelete}>Delete</Button>
         </Card>
     );
 };
