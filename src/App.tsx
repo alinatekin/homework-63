@@ -5,6 +5,8 @@ import {AppBar, Button, Container, Toolbar} from "@mui/material";
 import PostDetails from "./containers/PostDetails.tsx";
 import EditPost from "./containers/EditPost.tsx";
 import NewPost from "./containers/NewPost.tsx";
+import Contacts from "./containers/Contacts.tsx";
+import About from "./containers/About.tsx";
 
 const App = () => {
 
@@ -12,8 +14,10 @@ const App = () => {
     <>
         <AppBar position="sticky">
           <Toolbar>
-            <Button color="inherit" href="/">Home</Button>
-            <Button color="inherit" href="/new-post" sx={{ marginLeft: 2 }}>Add Post</Button>
+              <Button color="inherit" href="/">Home</Button>
+              <Button color="inherit" href="/new-post" sx={{ marginLeft: 2 }}>Add Post</Button>
+              <Button color="inherit" href="/about" sx={{ marginLeft: 2 }}>About</Button>
+              <Button color="inherit" href="/contacts" sx={{ marginLeft: 2 }}>Contacts</Button>
           </Toolbar>
           </AppBar>
         <Container sx={{ marginTop: 3 }}>
@@ -22,6 +26,8 @@ const App = () => {
               <Route path="/new-post" element={<NewPost />} />
               <Route path="/posts/:id" element={<PostDetails />} />
               <Route path="/posts/:id/edit" element={<EditPost />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/contacts" element={<Contacts />} />
           </Routes>
         </Container>
 

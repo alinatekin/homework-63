@@ -33,6 +33,9 @@ const PostDetails = () => {
 
     return (
         <Card sx={{ padding: 2 }}>
+            <Typography variant="body2" sx={{ marginTop: 2 }}>
+                Created at: {new Date(post.createdAt).toLocaleString()}
+            </Typography>
             <Typography variant="h4">{post.title}</Typography>
             <Typography variant="body1" sx={{ marginTop: 2 }}>{post.content}</Typography>
             <Button variant="contained" sx={{ marginTop: 3 }} href="/">Back to Posts</Button>
