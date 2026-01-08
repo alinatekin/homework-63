@@ -14,7 +14,7 @@ const NewPost = () => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        await axiosApi.post('/posts.json, post');
+        await axiosApi.post('/posts.json', post);
         navigate('/');
     };
 
@@ -44,7 +44,7 @@ const NewPost = () => {
                     rows={4}
                     sx={{ marginBottom: 2 }}
                     />
-                <Button type="submit" variant="contained">Savw</Button>
+                <Button type="submit" variant="contained">Save</Button>
             </form>
         </div>
     );
