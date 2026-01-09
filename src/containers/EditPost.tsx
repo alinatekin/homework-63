@@ -8,6 +8,7 @@ const EditPost = () => {
     const { id } = useParams();
     const navigate = useNavigate();
     const [post, setPost] = useState<PostForm | null>(null);
+    const [isSaving, setIsSaving] = useState(false);
 
     useEffect(() => {
         if (id) {
@@ -16,18 +17,24 @@ const EditPost = () => {
                     const fetchedPosts = response.data;
                     setPost(fetchedPosts);
                 })
-                .catch(error => console.error("Error fetching post", error));
+                .catch(error => {
+                    console.error("Error fetching post", error);
+                });
         }
     }, [id]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setPost(prevState => prevState ? { ...prevState, [e.target.name]: e.target.value } : null);
+        if (post) {
+            setPost({ ...post, [e.target.name]: e.target.value });
+        }
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (post) {
+            setIsSaving(true);
             await axiosApi.put(`/posts/${id}.json`, post);
+            setIsSaving(false);
             navigate(`/posts/${id}`);
         }
     };
@@ -60,7 +67,14 @@ const EditPost = () => {
                 rows={4}
                 sx={{ marginBottom: 2 }}
                 />
-                <Button type="submit" variant="contained">Save</Button>
+                <Button
+                    type="submit"
+                    variant="contained"
+                    loading={isSaving}
+                    disabled={isSaving}
+                >
+                    {isSaving ? "Saving..." : "Save"}
+                </Button>
             </form>
         </div>
     );
